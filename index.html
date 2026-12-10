@@ -343,14 +343,14 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
       <div class="eyebrow">Imitation learning</div>
       <h2>Every demonstration is recorded, so the student can later write on its own.</h2>
       <p>The design borrows the idea of imitation learning from robotics: a person shows a task through one robot, the demonstrations are recorded, and a model is trained to reproduce them without the person.</p>
-      <p>At the table Alan copies the teacher directly. Each lesson is also kept: Alan logs what it was shown and what it did. Those recordings are the data for training a model, so that the student can later write the character without a teacher. That training has not been done yet.</p>
+      <p>At the table Alan copies the teacher directly. Each lesson is also kept: Alan logs what it was shown and what it did. The plan is to train a model on those recordings, so the student robot can later write the character without a teacher.</p>
     </div>
     <dl class="facts">
       <div><dt>Two ToddlerBots</dt><dd>Small open-source humanoids with about <span class="num">30</span> motors each. Gilbert is the one you hold; Alan is the one that writes.</dd></div>
       <div><dt>Nine angles, fifty times a second</dt><dd>Every joint has an angle sensor. Gilbert sends seven arm angles and two head angles to Alan over Wi-Fi.</dd></div>
       <div><dt>A learner with limits</dt><dd>Alan's motors drive to the same angles, with limits on speed, reach and how hard a blocked joint may push. Alan runs about a tenth of a second behind the visitor and holds a brush pen in a 3D-printed holder.</dd></div>
       <div><dt>Recorded for training</dt><dd>During every demonstration Alan logs each joint's command and position <span class="num">50</span> times a second. Training a model on these recordings, by imitation learning, is the next step.</dd></div>
-      <div><dt>No model in the loop yet</dt><dd>Today there is no camera and no AI model between the two robots. The copy is direct, which is why it feels immediate.</dd></div>
+      <div><dt>A direct copy</dt><dd>There is no camera and no AI model between the two robots at the table. The copy is direct, which is why it feels immediate.</dd></div>
             <div><dt>The operator's page</dt><dd>A web page shows a live virtual Alan and four steps: Get ready, Stand up, Follow, Stop. A full reset takes under a minute.</dd></div>
     </dl>
     <figure class="screen" style="margin-top:40px">
