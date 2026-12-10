@@ -201,6 +201,9 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
 .gou-anim .ghost { fill: var(--rule); opacity: .55; }
 .gou-anim .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .gou-count { position: absolute; left: 6px; bottom: 4px; font: 700 .62rem/1 var(--display); letter-spacing: .06em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+dl.facts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 820px) { dl.facts.three { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -211,8 +214,8 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
   <div class="wrap hero-grid">
     <div class="hero-text">
       <h1>Teachable Robot</h1>
-      <div class="sub">Learning a character by teaching it to a robot</div>
-      <p class="lede">We reversed the usual roles. Visitors learned the eight strokes of the Chinese character 苟 from a one-page worksheet, then taught it to a robot. <strong>They moved the arm of one robot, the teacher, while the robot next to it, the student, mimicked the same movement and wrote the character with a brush pen.</strong></p>
+      <div class="sub">You learn a character by teaching it to a robot</div>
+      <p class="lede">Most AI in a class hands the student an answer. We reversed the roles. Visitors learned the eight strokes of the Chinese character 苟 from a one-page worksheet, then had to teach it. <strong>They moved the arm of one robot, the teacher, while the robot next to it, the student, mimicked the same movement and wrote the character with a brush pen.</strong></p>
       <div class="byline"><span>By</span><b>Yuanzhe Dong, Shuman Wan, Xi Liu and Kate Morgan</b><span>Team 2, How learning happens</span><span>Shown December 3, 2026</span></div>
     </div>
     <figure class="hero-visual">
@@ -228,13 +231,13 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
         <div class="glyph" aria-hidden="true">苟</div>
         </div>
       </div>
-      <figcaption>The morning of December 3: the teacher robot, Gilbert, is moved by hand, and the student robot, Alan, writes. Shown at four times real speed. The ending is edited: the finished character is turned to face the screen, with two strokes joined and the ink thickened. <span class="num">36</span> seconds; sound is off until you switch it on.</figcaption>
+      <figcaption>The teacher robot is moved by hand; the student robot mimics it and writes 苟. The clip runs four times faster than life: at the table, teaching meant slowing down.</figcaption>
     </figure>
   </div>
 </header>
 
 <nav class="menu" aria-label="Sections"><div class="wrap">
-  <a href="#table">At the table</a><a href="#aim">Aim</a><a href="#how">How it worked</a><a href="#limits-of-student">The student's limits</a><a href="#link">Imitation learning</a><a href="#worksheet">The worksheet</a><a href="#prototype">Web prototype</a>
+  <a href="#table">At the table</a><a href="#aim">Aim</a><a href="#how">How it worked</a><a href="#limits-of-student">The student's limits</a><a href="#link">Imitation learning</a><a href="#worksheet">The worksheet</a><a href="#prototype">Web prototype</a><a href="#college">For college</a>
 </div></nav>
 
 <main>
@@ -242,33 +245,33 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">At the table · December 3</div>
-      <h2>Every stroke Alan wrote came from a visitor's hand.</h2>
-      <p>The visitor never touches the robot that writes. The only way to improve the character on the paper is to change the demonstration.</p>
+      <h2>Every stroke the student robot wrote came from a visitor's hand.</h2>
+      <p>The visitor never touches the robot that writes. The only way to get a better character is to become a better teacher: slower, clearer, one stroke at a time.</p>
     </div>
     <div class="photos six">
       <figure>
         <img src="media/alan-writes.jpg" alt="The robot Alan writes with a brush pen on a tilted board while a visitor moves the other robot's arm." loading="lazy">
-        <figcaption>Alan writes on the tilted board while a visitor moves Gilbert's arm. The worksheet lies beside the board.</figcaption>
+        <figcaption>The student robot writes while a visitor guides the teacher robot's arm.</figcaption>
       </figure>
       <figure>
         <img src="media/teach-gilbert.jpg" alt="A visitor holds the right arm of the robot Gilbert in its stand; the robot Alan stands at a board in the background." loading="lazy">
-        <figcaption>A visitor takes Gilbert's right hand. Alan, behind, holds the brush pen over the board.</figcaption>
+        <figcaption>Teaching starts by taking the teacher robot's hand.</figcaption>
       </figure>
       <figure>
         <img src="media/stroke-by-stroke.jpg" alt="A visitor guides Gilbert's arm while Alan's pen touches the paper; a practice sheet lies on the table." loading="lazy">
-        <figcaption>One stroke at a time, with the practice sheet on the table.</figcaption>
+        <figcaption>One stroke at a time, checked against the worksheet.</figcaption>
       </figure>
       <figure>
         <img src="media/watching-alan.jpg" alt="Two people lean in to look at what the robot Alan has written." loading="lazy">
-        <figcaption>Looking at what Alan wrote before the next try.</figcaption>
+        <figcaption>Looking at what the student wrote before trying again.</figcaption>
       </figure>
       <figure>
         <img src="media/worksheet-explained.jpg" alt="The worksheet is held up and explained to visitors, with both robots in the background." loading="lazy">
-        <figcaption>The worksheet is explained before visitors teach.</figcaption>
+        <figcaption>First the visitors learn: the worksheet is explained.</figcaption>
       </figure>
       <figure>
         <img src="media/robots-in-box.jpg" alt="The two robots, Alan and Gilbert, lie packed together in a plastic transport box." loading="lazy">
-        <figcaption>How Alan and Gilbert travelled to the showcase: together, in one box.</figcaption>
+        <figcaption>The teacher and the student, packed together for the trip to the showcase.</figcaption>
       </figure>
     </div>
   </div>
@@ -280,12 +283,12 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
       <div class="sec-head" style="margin-bottom:0">
         <div class="eyebrow">What we set out to do</div>
         <h2>Put the student in the teacher's seat.</h2>
-        <p>Most uses of AI in a class hand the student an answer. We wanted an experience where the student has to explain, check and try again. So we did not ask an AI to teach the student. We asked the student to teach the AI.</p>
+        <p>Most uses of AI in a class hand the student an answer, and the thinking goes with it. We wanted the opposite: an experience where the student has to explain, check and try again. So we did not ask an AI to teach the student. We asked the student to teach the AI.</p>
       </div>
       <blockquote class="ask">Can teaching a robot something you have just learned be the way you learn it?</blockquote>
     </div>
     <div class="diagram">
-      <svg viewBox="0 0 760 290" role="img" aria-label="Teaching loop: the visitor moves Gilbert by hand, Gilbert sends nine joint angles fifty times a second over Wi-Fi, Alan copies and writes, and the visitor watches the result and changes the demonstration." font-size="13">
+      <svg viewBox="0 0 760 290" role="img" aria-label="Teaching loop: the visitor moves the teacher robot by hand, the student robot mimics the movement and writes, and the visitor watches the result and teaches it better." font-size="13">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink-2)"/></marker>
           <marker id="arr-seal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--seal)"/></marker>
@@ -301,15 +304,15 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
         </g>
         <rect x="180" y="186" width="400" height="56" fill="var(--seal-tint)" stroke="var(--seal)" stroke-width="2"/>
         <g text-anchor="middle" fill="var(--ink)" font-weight="700">
-          <text x="124" y="77">Visitor, the teacher</text><text x="380" y="77">Gilbert, the leader robot</text><text x="636" y="77">Alan, the learner robot</text>
-          <text x="380" y="211">Watch what Alan wrote, then change how you teach</text>
+          <text x="124" y="77">Visitor</text><text x="380" y="77">Teacher robot</text><text x="636" y="77">Student robot</text>
+          <text x="380" y="211">Watch what the student wrote, then teach it better</text>
         </g>
         <g text-anchor="middle" fill="var(--ink-2)" font-size="11.5" font-weight="500">
-          <text x="124" y="95">takes the right hand</text><text x="124" y="111">and demonstrates a stroke</text>
-          <text x="380" y="95">motors off, moved by hand</text><text x="380" y="111">reads its own joint angles</text>
-          <text x="636" y="95">copies the arm and head</text><text x="636" y="111">writes with a brush pen</text>
+          <text x="124" y="95">has just learned the character</text><text x="124" y="111">and now has to teach it</text>
+          <text x="380" y="95">moved by the visitor,</text><text x="380" y="111">passes every movement on</text>
+          <text x="636" y="95">mimics the movement,</text><text x="636" y="111">writes with a brush pen</text>
           <text x="380" y="229">the same loop as Teach and Test in the web prototype</text>
-          <text x="252" y="80">by hand</text><text x="508" y="40">9 angles, 50 times a second, Wi-Fi</text>
+          <text x="252" y="80">by hand</text><text x="508" y="40">the same movement, live</text>
         </g>
         <g fill="var(--ink-2)" font-size="11.5" font-weight="500">
           <text x="626" y="166" text-anchor="end">the character on paper</text><text x="134" y="166">the next try</text>
@@ -324,15 +327,15 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
     <div class="stack">
       <div class="sec-head" style="margin-bottom:0">
         <div class="eyebrow">How it worked</div>
-        <h2>One worksheet, two robots, four steps.</h2>
+        <h2>Learn it, teach it, watch, teach it better.</h2>
       </div>
-      <p class="rules">Two rules applied at the table: touch only Gilbert, and let go of the arm when asked to stop.</p>
+      <p class="rules">One rule at the table: you may only touch the teacher robot. The student has to get there through your teaching.</p>
     </div>
     <ol class="steps">
-      <li><div>Read the worksheet “How to write 苟”: eight strokes, each with its order and direction.</div></li>
-      <li><div>Take the right hand of Gilbert, the robot that hangs in a stand with its motors switched off.</div></li>
-      <li><div>Move it slowly, one stroke at a time. Alan, standing at a tilted board with a brush pen, copies the arm and the head.</div></li>
-      <li><div>Watch Alan's pen and change the demonstration until the character is readable.</div></li>
+      <li><div><strong>Learn.</strong> Read the worksheet “How to write 苟”: eight strokes, each with its order and direction.</div></li>
+      <li><div><strong>Teach.</strong> Take the hand of the teacher robot and write the first stroke.</div></li>
+      <li><div><strong>Watch.</strong> The student robot mimics the movement with a brush pen. Look at what it actually wrote.</div></li>
+      <li><div><strong>Teach it better.</strong> Slow down, fix the stroke, and go on until the character is readable.</div></li>
     </ol>
   </div>
 </section>
@@ -345,15 +348,15 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
           <div class="eyebrow">Knowing the student's limits</div>
           <h2>A good teacher has to know what the student can and cannot do.</h2>
         </div>
-        <p>The student robot logs every joint. On the morning of the showcase its right shoulder stopped following twice, and both times the teacher had asked for more than the student could do. Once the teacher's arm was twisted past the end of the student's range. Once the pen was held down harder than the paper allowed. Each time the student's motor pushed for about fifteen seconds, then switched itself off to protect itself.</p>
-        <p>So the teacher changed: lighter pressure on the pen, the arm hanging naturally before each start, and a lower limit on how hard the student may push. In the next run no joint went above 320 mA and none switched off. </p>
+        <p>The student robot is not a copy of its teacher. It reaches less far, moves more slowly and cannot press as hard. On the morning of the showcase it stopped following twice, and both times the teacher had asked for more than the student could do: once an arm was turned further than the student's arm can turn, once the brush was pressed harder than the student can press. Each time the student strained for about fifteen seconds, then stopped to protect itself.</p>
+        <p>So the teacher changed: lighter pressure, a calmer start, smaller movements. After that the student kept up. It is the oldest rule of teaching, and the robot enforces it: start from what the student can do.</p>
         <blockquote class="ask">A teacher who expects the student's arm to move like their own will fail. The student reaches less far, moves more slowly and pushes less hard, and the teaching has to fit that.</blockquote>
       </div>
       <div class="stack" style="justify-content:flex-end">
         <div class="nums">
-          <div><b>2</b><span>motor shut-offs in the morning's runs</span></div>
-          <div><b>15 s</b><span>of pushing before each one</span></div>
-          <div><b>435 mA</b><span>held while the pen was pressed down</span></div>
+          <div><b>2</b><span>times the student stopped that morning</span></div>
+          <div><b>15 s</b><span>of straining before it gave up, each time</span></div>
+          <div><b>435 mA</b><span>motor current while it strained, more than it can sustain</span></div>
         </div>
       </div>
 
@@ -375,12 +378,12 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
             <polyline fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-linejoin="round" points="56,180.8 79.6,203.9 103.2,186.4 126.8,201 150.4,131.7 174,52.8 197.5,45.8 221.1,47.3 244.7,47.8 268.3,48.1 291.9,49.6 506.6,49.6 530.2,170 553.8,176.2 700,176.2"/>
             <circle cx="506.6" cy="49.6" r="5" fill="var(--seal)" stroke="var(--paper)" stroke-width="1.5"/>
             <g fill="var(--paper)" font-weight="700">
-              <text x="340" y="30" text-anchor="middle">pen pressed on the paper: about 435 mA for 15 s</text>
-              <text x="520" y="100">the motor switches</text><text x="520" y="116">itself off</text>
+              <text x="340" y="30" text-anchor="middle">asked for more than it can do: 15 seconds at its limit</text>
+              <text x="520" y="100">the student</text><text x="520" y="116">stops</text>
             </g>
           </svg>
         </div>
-        <figcaption>Current drawn by the student robot's shoulder-lift motor during the second shut-off, one reading per second from the robot's log. The motor was asked to lift 7° further than the paper allowed.</figcaption>
+        <figcaption>The student's shoulder motor during the second stop: it strains at its limit for fifteen seconds, then switches itself off.</figcaption>
     </figure>
   </div>
 </section>
@@ -390,21 +393,14 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
     <div class="sec-head">
       <div class="eyebrow">Imitation learning</div>
       <h2>Every demonstration is recorded, so the student can later write on its own.</h2>
-      <p>The design borrows the idea of imitation learning from robotics: a person shows a task through one robot, the demonstrations are recorded, and a model is trained to reproduce them without the person.</p>
-      <p>At the table Alan copies the teacher directly. Each lesson is also kept: Alan logs what it was shown and what it did. The plan is to train a model on those recordings, so the student robot can later write the character without a teacher.</p>
+      <p>The design borrows the idea of imitation learning from robotics: a person shows a task, the demonstrations are recorded, and a model is trained to do the task without the person. At the table the student robot mimics the teacher directly. Every lesson is also kept, and the plan is to train the student on these lessons, so it can later write the character without a teacher.</p>
+      <p>That raises the stakes of teaching well. Whatever a visitor demonstrates, mistakes included, is what the student will learn.</p>
     </div>
-    <dl class="facts">
-      <div><dt>Two ToddlerBots</dt><dd>Small open-source humanoids with about <span class="num">30</span> motors each. Gilbert is the one you hold; Alan is the one that writes.</dd></div>
-      <div><dt>Nine angles, fifty times a second</dt><dd>Every joint has an angle sensor. Gilbert sends seven arm angles and two head angles to Alan over Wi-Fi.</dd></div>
-      <div><dt>A learner with limits</dt><dd>Alan's motors drive to the same angles, with limits on speed, reach and how hard a blocked joint may push. Alan runs about a tenth of a second behind the visitor and holds a brush pen in a 3D-printed holder.</dd></div>
-      <div><dt>Recorded for training</dt><dd>During every demonstration Alan logs each joint's command and position <span class="num">50</span> times a second. Training a model on these recordings, by imitation learning, is the next step.</dd></div>
-      <div><dt>A direct copy</dt><dd>There is no camera and no AI model between the two robots at the table. The copy is direct, which is why it feels immediate.</dd></div>
-            <div><dt>The operator's page</dt><dd>A web page shows a live virtual Alan and four steps: Get ready, Stand up, Follow, Stop. A full reset takes under a minute.</dd></div>
+    <dl class="facts three">
+      <div><dt>A teacher and a student</dt><dd>Two small open-source humanoid robots, ToddlerBots. One is the teacher the visitor holds; the other is the student that writes.</dd></div>
+      <div><dt>Nothing to copy from</dt><dd>There is no AI model between the two robots at the table. The student robot knows nothing about the character: everything on the paper comes from the teacher.</dd></div>
+      <div><dt>Lessons that last</dt><dd>Each demonstration is kept. A good lesson can keep teaching the student after the visitor has left.</dd></div>
     </dl>
-    <figure class="screen" style="margin-top:40px">
-      <video controls preload="metadata" playsinline poster="media/operator-page-poster.jpg" src="media/operator-page.mp4"></video>
-      <figcaption>The operator's page, recorded in practice mode with pretend robots. <span class="num">56</span> seconds, no sound.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -412,7 +408,7 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
   <div class="wrap two">
     <figure class="sheet">
       <img src="media/worksheet.jpg" alt="Worksheet page titled How to write gou, showing the character with numbered strokes, the eight strokes one by one, and the rules for stroke order." loading="lazy">
-      <figcaption>Page one of the printed worksheet. Page two is a practice grid.</figcaption>
+      <figcaption>The worksheet visitors learned from.</figcaption>
     </figure>
     <div class="stack">
       <div class="sec-head">
@@ -420,7 +416,7 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
         <h2>Visitors learned the rule first, then had to use it at once.</h2>
       </div>
       <p>苟, <em>gǒu</em>, is built from a grass top over a wrap around a mouth. The worksheet gives the order and direction of each stroke and five rules behind the order: top before bottom, horizontal before vertical, left before right, outside before inside, close the box last.</p>
-      <p>A visitor who has just read those rules has to apply them slowly enough for a robot to follow. A stroke written in the wrong direction or pressed too hard shows on Alan's paper.</p>
+      <p>A visitor who has just read those rules has to apply them at once, slowly enough for a robot to follow. A stroke in the wrong order or direction shows on the student's paper, so the gap between reading a rule and being able to use it becomes visible.</p>
       <p>The team's <a href="#prototype">web prototype</a> runs the same loop in words: a student explains a rule to the robot (Teach), then checks it on a new example (Test).</p>
     </div>
   </div>
@@ -433,13 +429,26 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
         <div class="eyebrow">Web prototype</div>
         <h2>The same loop in words: teach a rule, test it, revise it.</h2>
       </div>
-      <p>The student explains a rule to an on-screen robot, then gives it a new example. The robot answers and explains its reasoning, so a weak explanation shows. A second page, the balance lab, does the same with a picture: teach ToddlerBot a rule for staying upright, predict, watch it tip, and revise the rule.</p>
+      <p>The student explains a rule to an on-screen robot, then gives it a new example. The robot answers and explains its reasoning, so a weak explanation shows: students find out what they have not understood when their own pupil gets it wrong. A second page, the balance lab, does the same with a picture: teach ToddlerBot a rule for staying upright, predict, watch it tip, and revise the rule.</p>
       <p><a class="try" href="prototype/">Try the web prototype</a></p>
     </div>
     <figure class="screen">
       <video controls preload="metadata" playsinline poster="media/prototype-poster.jpg" src="media/prototype-walkthrough.mp4"></video>
-      <figcaption>Walkthrough of Teach and Test and the balance lab. <span class="num">82</span> seconds, no sound.</figcaption>
+      <figcaption>The web prototype: teach a rule, test it on a new example, revise it.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section id="college">
+  <div class="wrap two" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+    <div class="sec-head">
+      <div class="eyebrow">For college</div>
+      <h2>Let students teach the AI.</h2>
+    </div>
+    <div class="stack">
+      <p>If AI can hand over any answer, what is left for a student to practise is explaining, testing and revising. Teaching a learner asks for all three, and a robot makes the result visible: you can see what your student can do.</p>
+      <p>A course could ask students to teach an AI learner the key idea of each unit, and judge their understanding by what that learner can then do on a new example. The robot at our table is one small version of that classroom.</p>
+    </div>
   </div>
 </section>
 
