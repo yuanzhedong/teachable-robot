@@ -228,7 +228,7 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
         <div class="glyph" aria-hidden="true">苟</div>
         </div>
       </div>
-      <figcaption>The morning of December 3: the teacher robot, Gilbert, is moved by hand, and the student robot, Alan, writes. Shown at three times real speed. The ending is edited: the finished character is turned to face the screen, with two strokes joined and the ink thickened. <span class="num">44</span> seconds; sound is off until you switch it on.</figcaption>
+      <figcaption>The morning of December 3: the teacher robot, Gilbert, is moved by hand, and the student robot, Alan, writes. Shown at four times real speed. The ending is edited: the finished character is turned to face the screen, with two strokes joined and the ink thickened. <span class="num">36</span> seconds; sound is off until you switch it on.</figcaption>
     </figure>
   </div>
 </header>
@@ -509,10 +509,10 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm) { inks.forEach(function (_, i) { setStroke(i, 1, INK); }); count.textContent = '8 STROKES'; return; }
   // Each stroke is drawn while Alan writes it in the header clip. Times are in the original
-  // recording (seconds), read from the paper at checkpoints; the clip plays the writing at 3x,
+  // recording (seconds), read from the paper at checkpoints; the clip plays the writing at 4x,
   // then the ending effect, during which the character stays complete.
   var REC = [[8, 16], [24, 28], [28, 32], [40, 50], [52, 66], [66, 70], [70, 77], [77, 83]];
-  var SPEED = 3, WRITING_END = 97.5 / SPEED;
+  var SPEED = 4, WRITING_END = 97.5 / SPEED;
   var video = document.getElementById('hero-clip');
   var plan = [], t = 600;   // own loop, used only while the clip has not started
   lens.forEach(function (L, i) { var dur = 450 + L * 0.9; plan.push({ i: i, t0: t, t1: t + dur }); t += dur + 260; });
