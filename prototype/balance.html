@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f2e"><title>Teach me to balance · ToddlerBot Lab</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:light;font-family:"Avenir Next",Avenir,Inter,system-ui,sans-serif;color:#18332f;background:#f7f8f3;--ink:#17332f;--muted:#526860;--green:#166453;--edge:#d5dfd5;--warm:#ea9654}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #cb7628;outline-offset:3px}button:disabled{cursor:default}button{color:var(--ink)}.wrap{max-width:1200px;margin:auto;padding:0 32px}.bar{border-bottom:1px solid var(--edge);background:#fcfdf9}.bar .wrap{min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:16px;font-weight:750;display:flex;align-items:center;gap:10px;letter-spacing:-.04em}.mark{width:31px;height:31px;border-radius:9px;background:#135747;display:grid;place-content:center}.mark span{border:1.5px solid #e1faad;border-radius:4px;width:20px;height:14px;position:relative}.mark span:after{content:"";position:absolute;top:4px;left:4px;width:3px;height:3px;border-radius:1px;background:#d7faa4;box-shadow:7px 0 #d7faa4}.bar-actions{display:flex;gap:8px}.ghost{border:1px solid var(--edge);border-radius:20px;background:transparent;padding:6px 13px;font-size:13px;font-weight:620}.ghost:hover,.soft:hover{background:#eaf0e7}.hero{display:flex;align-items:end;justify-content:space-between;gap:28px;margin:26px 0 20px}.eyebrow,.stage-cap,.step-cap{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700}.eyebrow{color:#366955;margin-bottom:7px}h1{font:normal clamp(36px,4.5vw,60px)/1.04 Georgia,serif;letter-spacing:-.052em;margin:0}.hero p{color:var(--muted);max-width:390px;line-height:1.48;margin:0 0 3px;font-size:16px}.deck{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(320px,.84fr);gap:16px;align-items:stretch}.viewer{border-radius:20px;overflow:hidden;background:#133333;color:#f7fcf3;display:flex;flex-direction:column;min-width:0}.viewhead{display:flex;justify-content:space-between;align-items:start;gap:8px;padding:20px 22px 0}.stage-cap{color:#b0d3be}.viewhead h2{font-size:21px;font-weight:650;letter-spacing:-.035em;margin:5px 0 0}.sim{color:#bed9c7;border:1px solid #4b6b60;border-radius:12px;padding:3px 8px;font-size:12px;white-space:nowrap}.canvasbox{position:relative;flex:1;min-height:224px;display:grid;place-content:stretch}canvas{width:100%;height:100%;min-height:224px;position:absolute;inset:0;display:block}.viewfoot{padding:11px 21px 15px;background:#102a28;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px}.legend{font-size:13px;color:#deebe1;line-height:1.5}.legend span{white-space:nowrap}.key{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.key.load{background:#ffc28b}.key.mass{background:#aff4b8;border-radius:50%}.spin{border:1px solid #608078;background:transparent;color:#e8f6ed;border-radius:14px;padding:5px 10px;font-size:12px;white-space:nowrap}.card{border:1px solid var(--edge);background:#fffefa;border-radius:20px;padding:22px 24px 20px;display:flex;flex-direction:column;min-height:425px;min-width:0}.steps{display:flex;gap:4px;padding:0;margin:0 0 19px;list-style:none}.steps li{flex:1;min-width:0;border-top:3px solid #dae3d9;padding:6px 0 0;font-size:12px;font-weight:640;color:#66766d}.steps li.done{border-color:#93b4a0}.steps li[aria-current]{border-color:#19604e;color:#155944}.step-cap{color:var(--green);margin:0 0 7px}#panel h2{font:normal 29px/1.1 Georgia,serif;letter-spacing:-.045em;margin:0 0 9px}#panel p{font-size:15.5px;line-height:1.48;margin:0 0 14px;color:#445d54}#panel p.small,.small{font-size:13px;color:var(--muted)}.choices{display:grid;gap:6px}.choice,.pick{width:100%;display:flex;align-items:center;gap:10px;border-radius:9px;border:1px solid #ccd8ce;background:#fffefa;text-align:left;padding:8px 11px;font-size:15px;font-weight:540}.choice:before,.pick:before{content:"";border:1.5px solid #82988a;border-radius:50%;width:13px;height:13px;flex:0 0 13px}.choice[aria-pressed=true],.pick[aria-pressed=true]{background:#edf4e9;border-color:#477c62}.choice[aria-pressed=true]:before,.pick[aria-pressed=true]:before{background:var(--green);box-shadow:inset 0 0 0 3px #f5f8ed}.split{display:flex;gap:8px}.btn,.soft{display:inline-block;border:0;border-radius:9px;padding:11px 16px;font-weight:680;font-size:15px}.btn{background:var(--green);color:white}.btn:hover{background:#104d3f}.btn:disabled{background:#e0e7dd;color:#68786f}.cta{width:100%;margin-top:13px}.soft{background:#f5f7f1;border:1px solid var(--edge)}.subtle{display:inline-block;padding:4px 0;border:0;background:none;color:var(--green);text-decoration:underline;text-underline-offset:3px;font-size:13px}.note{display:block;font-size:13px;color:#4c6657;font-weight:600;margin:10px 0 5px}textarea{resize:vertical;width:100%;min-height:48px;border:1px solid #afc1b2;background:white;border-radius:7px;padding:8px 10px;color:var(--ink);font-size:15px}.results{display:grid;gap:2px;margin:2px 0 12px}.results div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #e1e8dc;font-size:14px}.results b{color:#244d40}.range{width:100%;accent-color:var(--green);margin:10px 0}.range-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.lower{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;margin:15px 2px 20px;color:var(--muted);font-size:13px}.lower strong{color:var(--ink)}.toplink{color:var(--green)}#panel :last-child{margin-bottom:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}[hidden]{display:none!important}.restart-actions{display:flex;gap:8px;margin:8px 0}dialog{border:1px solid var(--edge);border-radius:14px;padding:22px;max-width:340px}dialog::backdrop{background:#12352c70}dialog h2{margin:0 0 7px;font-size:21px}
+@media(min-width:780px) and (min-height:870px){.hero{margin-top:42px;margin-bottom:26px}.card{min-height:484px}.viewhead{padding-top:25px}}
+@media(max-width:780px){.wrap{padding:0 15px}.hero{margin:18px 0 13px;display:block}.hero p{margin:7px 0 0;max-width:none;font-size:14px}.deck{grid-template-columns:1fr}.viewer{border-radius:14px}.canvasbox,canvas{min-height:180px;height:180px}.viewhead{padding:11px 15px 0}.viewhead h2{font-size:17px}.viewfoot{padding:6px 14px;min-height:35px}.card{min-height:0;padding:17px;border-radius:14px}.steps{margin-bottom:13px}.bar .wrap{min-height:49px}.deck{gap:10px}.lower{grid-template-columns:1fr;gap:4px}.eyebrow,.stage-cap,.step-cap{font-size:11px}h1{font-size:37px}.ghost{font-size:12px;padding:5px 9px}.brand{font-size:15px}.sim{font-size:11px}.legend{font-size:12px}}
+@media(max-width:390px){.brand{gap:5px}.mark{width:24px;height:24px}.bar-actions{gap:5px}.wrap{padding:0 10px}.hero p{font-size:13px}.canvasbox,canvas{height:160px;min-height:160px}.legend{font-size:11px}}
+</style></head><body>
+<header class="bar"><div class="wrap"><div class="brand"><i class="mark" aria-hidden="true"><span></span></i> ToddlerBot Lab</div><div class="bar-actions"><a class="ghost" href="./" style="text-decoration:none">Teach the robot</a><button id="voice" class="ghost" aria-pressed="false" hidden>Voice off</button><button id="restart" class="ghost">Start over</button></div></div></header>
+<main class="wrap"><div class="hero"><div><div class="eyebrow">CS498D · 3-minute experiment</div><h1>Teach me to balance.</h1></div><p>Give ToddlerBot a rule. Watch it use your idea, then see if your rule survives a harder test.</p></div>
+<div class="deck"><section class="viewer" aria-labelledby="pose"><div class="viewhead"><div><div class="stage-cap" id="scene-type">ToddlerBot</div><h2 id="pose">Box held close</h2></div><span class="sim">Simplified simulation</span></div><div class="canvasbox"><canvas id="scene" role="img" aria-label="A small humanoid holds an amber box while standing on both feet."></canvas></div><div class="viewfoot"><div class="legend"><span><i class="key load"></i>Box</span> <span id="overlay-key" hidden> · <i class="key mass"></i>Combined weight · Ground support</span></div><button class="spin" id="view">Turn view</button></div></section>
+<section class="card" aria-label="Lesson controls"><ol class="steps" id="steps"><li>Teach</li><li>Predict</li><li>Revise</li><li>Transfer</li></ol><div id="panel"></div></section></div>
+<div class="lower"><div id="rule-status"><strong>Robot memory</strong> · Waiting for your first rule.</div><div>Visitor session · resets on restart</div></div><p class="sr" id="announce" aria-live="polite"></p></main>
+<dialog id="confirm"><h2>Start a new lesson?</h2><p>This clears this visitor’s rule and predictions.</p><div class="restart-actions"><button id="cancel" class="soft" autofocus>Keep playing</button><button id="again" class="btn">Start over</button></div></dialog>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const rules={
+ feet:{name:'Both feet down',label:'I’ll balance if both feet are down.',test:p=>p.feet===2},
+ close:{name:'Box close to my body',label:'I’ll balance if I keep the box close.',test:p=>Math.abs(p.load-p.body)<=12},
+ weight:{name:'Weight over my base',label:'I’ll balance if our combined weight is over my base.',test:p=>Math.abs((p.bodyMass*p.body+p.loadMass*p.load)/(p.bodyMass+p.loadMass)-(p.left+p.right)/2)<=(p.right-p.left)/2}
+};
+const near={kind:'robot',title:'Box held close',feet:2,body:0,bodyMass:2,load:10,loadMass:1,left:-6,right:6};
+const far={...near,title:'Box extended',load:24};
+const one={...near,title:'One foot, weight centered',feet:1,body:4,load:4,left:2,right:6};
+const cart={kind:'cart',title:'A loaded workshop cart',body:0,bodyMass:2,load:18,loadMass:2,left:-6,right:6};
+function physics(p){
+ const x=(p.body*p.bodyMass+p.load*p.loadMass)/(p.bodyMass+p.loadMass);
+ return {x,result:x>p.right||x<p.left?'tips':x===p.left||x===p.right?'edge':'balances'};
+}
+const verdict={tips:'Tips',balances:'Balances',edge:'At the tipping edge'};
+const safe=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const startState=()=>({phase:'teach',active:'feet',draft:'feet',first:null,pred:null,history:[],note:'',words:'',firstWords:'',own:false,load:18,originalGuess:null,testIndex:0});
+let state=startState(),pose=near,overlay=false,speech=false,tilt=0,side=false,anim=0,animSerial=0,viewSerial=0,camera=.21;
+const panel=el('panel'),cv=el('scene');
+const choice=(key,txt,selected,action,cls='choice')=>'<button class="'+cls+'" data-do="'+action+'" data-v="'+key+'" aria-pressed="'+(selected===key)+'">'+txt+'</button>';
+const button=(txt,action,disabled=false)=>'<button class="btn cta" data-do="'+action+'" '+(disabled?'disabled':'')+'>'+txt+'</button>';
+function say(text){if(speech&&'speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=1;u.lang='en-US';speechSynthesis.speak(u)}}
+function status(text){el('announce').textContent=text;}
+function showScene(p,explain=false){
+ pose=p;overlay=explain;animSerial++;cancelAnimationFrame(anim);tilt=0;
+ el('pose').textContent=p.title;el('scene-type').textContent=p.kind==='cart'?'Transfer challenge':'ToddlerBot';
+ el('overlay-key').hidden=!overlay;
+ cv.setAttribute('aria-label',p.kind==='robot'?(p.feet===1?'Humanoid standing on one foot.':'Humanoid with both feet down. ')+(p.load>12?' The box is extended to the right.':' The box is close to the body.'):'Stationary cart. Its two wheels support a shelf with a box on the right.');
+ draw();
+}
+function replay(){
+ animSerial++;cancelAnimationFrame(anim);const serial=animSerial,fall=physics(pose).result==='tips',start=performance.now();
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){tilt=0;draw();return}
+ function frame(t){if(serial!==animSerial)return;const k=Math.min((t-start)/1250,1);tilt=fall?-.38*Math.sin(Math.PI*k)**2:0;draw();if(k<1)anim=requestAnimationFrame(frame);else tilt=0}anim=requestAnimationFrame(frame);
+}
+function draw(){
+ const ctx=cv.getContext('2d'),rect=cv.getBoundingClientRect(),W=rect.width,H=rect.height;if(!W||!H)return;
+ const dpr=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const bg=ctx.createRadialGradient(W*.48,H*.42,2,W*.52,H*.58,W*.66);bg.addColorStop(0,'#2e5751');bg.addColorStop(1,'#133333');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ const scale=Math.min(W/64,H/(pose.kind==='cart'?36:44)),ox=W*.43,oy=H*.84,co=Math.cos(camera),si=Math.sin(camera),px=pose.right;
+ function project(pt,apply=true){let [x,y,z]=pt;if(apply&&tilt){const dx=x-px; x=px+dx*Math.cos(tilt)-y*Math.sin(tilt);y=dx*Math.sin(tilt)+y*Math.cos(tilt)}
+ return [ox+(x*co+z*si)*scale,oy+((z*co-x*si)*.28-y*.97)*scale,z*co-x*si+y*.29]}
+ function line(a,b,color,width=1,dash=[],apply=false){const p=project(a,apply),q=project(b,apply);ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.setLineDash([])}
+ ctx.save();for(let n=-50;n<=50;n+=4){line([n,0,-45],[n,0,35],'#5d857833',.8);line([-52,0,n],[55,0,n],'#5d857833',.8)}ctx.restore();
+ const shadow=project([3,0,1],false);ctx.beginPath();ctx.ellipse(shadow[0],shadow[1],scale*14,scale*2.0,0,0,2*Math.PI);ctx.fillStyle='#041f1d65';ctx.fill();
+ let faces=[];
+ const palettes={shell:['#ecf0dc','#b6cbbc','#91ac9e'],light:['#f7f5dc','#e3e9d1','#aec2ac'],joint:['#526764','#354947','#263b39'],dark:['#263c3d','#1b3032','#0d2426'],panel:['#254347','#152c31','#0c2124'],gold:['#ffd4a0','#f2ad70','#d48353'],orange:['#ffdcae','#f5b06f','#d48950'],lime:['#e6ffc7','#a9eea4','#82ba81'],wheel:['#48635a','#2d443f','#213932']};
+ function face(v,c){let ps=v.map(pt=>project(pt));faces.push({z:ps.reduce((n,pt)=>n+pt[2],0)/ps.length,ps,c})}
+ function cube(x,y,z,w,h,d,mat){
+  const a=x-w/2,b=x+w/2,l=y-h/2,t=y+h/2,k=z-d/2,f=z+d/2,v=palettes[mat];
+  face([[a,t,k],[b,t,k],[b,t,f],[a,t,f]],v[0]);
+  face([[a,l,f],[a,t,f],[b,t,f],[b,l,f]],v[1]);
+  if(si>=0)face([[a,l,k],[a,t,k],[a,t,f],[a,l,f]],v[2]);else face([[b,l,f],[b,t,f],[b,t,k],[b,l,k]],v[2]);
+ }
+ function rod(a,b,r,mat){const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,ex=-dy/len*r,ey=dx/len*r,z=a[2],d=r*.85;
+  const q=[[a[0]+ex,a[1]+ey],[b[0]+ex,b[1]+ey],[b[0]-ex,b[1]-ey],[a[0]-ex,a[1]-ey]];const c=palettes[mat];face(q.map(([x,y])=>[x,y,z+d]),c[1]);for(let i=0;i<4;i++){let j=(i+1)%4;face([[...q[i],z-d],[...q[j],z-d],[...q[j],z+d],[...q[i],z+d]],i%2?c[0]:c[2])}}
+ function wheel(x,y,z,r,d,mat){const n=16,ring=(i,zz)=>[x+r*Math.cos(i/n*2*Math.PI),y+r*Math.sin(i/n*2*Math.PI),zz],p=palettes[mat];face(Array.from({length:n},(_,i)=>ring(i,z+d/2)),p[1]);for(let i=0;i<n;i++)face([ring(i,z-d/2),ring(i+1,z-d/2),ring(i+1,z+d/2),ring(i,z+d/2)],Math.sin((i+.5)/n*2*Math.PI)>.5?p[0]:p[2])}
+ if(pose.kind==='robot'){
+  const b=pose.body,L=pose.load;for(const s of [-1,1]){const lift=pose.feet===1&&s<0?4:0,foot=s*4,hip=b+s*2.7;
+   cube(foot,.75+lift,.65,4,1.5,5.7,'dark');cube(foot,1.6+lift,.8,3.75,.8,5.05,'shell');
+   rod([foot,2+lift,0],[hip,7.5+lift*.4,.6],1.18,'shell');wheel(hip,7.5+lift*.4,1,1.27,2.5,'joint');
+   rod([hip,8+lift*.4,0],[hip,13,0],1.45,'light');cube(hip,12.5,.1,3.1,2.1,3.7,'joint');}
+  cube(b,14.4,0,7.5,3.0,4.2,'joint');cube(b,16.8,0,6.3,2.4,4.6,'shell');cube(b,20,0,8.5,4.8,5.3,'light');
+  cube(b,20.1,2.73,4.9,2.1,.26,'shell');cube(b-1.45,20.1,2.96,.6,.7,.20,'lime');
+  cube(b,23,0,3,1.8,3,'dark');cube(b,26.5,-.3,8.5,6.3,5.8,'light');cube(b,26.5,2.73,7.2,4.1,.45,'panel');
+
+  for(const s of [-1,1]){const sh=[b+s*4.6,20.9,0];let hand=s===1?[L,16,1.5]:[b-6.7,13.8,1.5],elbow=s===1?[(sh[0]+hand[0])*.5,17.6-Math.sqrt(Math.max(0,9.6**2-((hand[0]-sh[0])/2)**2))*.85,.25]:[b-6.5,17,.1];
+   cube(sh[0],sh[1],0,2.6,3.3,3.1,'joint');rod(sh,elbow,1,'light');wheel(elbow[0],elbow[1],.5,1.16,2.45,'joint');rod(elbow,hand,.85,'shell');cube(hand[0],hand[1],1.55,1.9,1.45,2.6,'dark')}
+  cube(L,18.65,1.4,5.3,4.65,4.9,'orange');cube(L,21.03,1.4,.85,.13,4.92,'gold');
+ }else{
+  for(const x of [-6,6]){wheel(x,2.25,1.4,2.25,2.2,'wheel');wheel(x,2.25,2.65,.88,.25,'shell')}
+  cube(4,5.6,0,31,1.5,6.2,'shell');cube(4,6.6,0,31,.55,6.5,'light');
+  rod([-10,6.5,0],[-11.8,15,0],.48,'shell');cube(-11.8,15.4,0,1.5,1.0,4,'joint');
+  cube(pose.load,9.5,.1,5.2,5.3,5.4,'orange');cube(pose.load,12.24,.1,1.1,.18,5.4,'gold');
+ }
+ faces.sort((a,b)=>a.z-b.z);for(const f of faces){ctx.beginPath();f.ps.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath();ctx.fillStyle=f.c;ctx.fill();ctx.lineWidth=.5;ctx.strokeStyle='#18342f40';ctx.stroke()}
+ if(pose.kind==='robot'){
+  for(const x of [-1.8,1.8]){const a=project([pose.body+x,26.7,3.1]);ctx.fillStyle='#abf2b4';ctx.beginPath();ctx.roundRect(a[0]-.43*scale,a[1]-.47*scale,.86*scale,.94*scale,.18*scale);ctx.fill()}
+ }
+ if(overlay&&Math.abs(tilt)<.008){const x=physics(pose).x,y=pose.kind==='robot'?16:7.5;line([pose.left,.14,3.3],[pose.right,.14,3.3],'#9ae3b7',3);
+  line([x,.2,3.3],[x,y,3.3],'#c4ffc7',1.6,[4,3]);const q=project([x,y,3.3],false);ctx.beginPath();ctx.arc(q[0],q[1],4,0,Math.PI*2);ctx.fillStyle='#c4ffc7';ctx.fill();ctx.strokeStyle='#204f43';ctx.lineWidth=1.4;ctx.stroke()}
+}
+const cases=[near,far];const resultRows=(rows)=>'<div class="results">'+rows.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div>';
+const phaseStep={teach:0,predict:1,reveal:1,revise:2,retest:2,onePredict:2,oneReveal:2,transfer:3,fix:3,finish:3};
+function question(k,h,p){return '<div class="step-cap">'+k+'</div><h2 tabindex="-1">'+h+'</h2><p>'+p+'</p>'}
+function ruleFields(isRevision){
+ const line=isRevision?'Teach a revised rule':'Teach this rule';
+ return '<div class="choices" role="group" aria-label="Choose the rule ToddlerBot will use">'+Object.entries(rules).map(([k,r])=>choice(k,r.label,state.draft,'rule')).join('')+'</div>'+
+ '<button class="subtle" data-do="words" aria-expanded="'+state.own+'">'+(state.own?'Hide my wording':'Phrase it in my own words')+'</button>'+
+ (state.own?'<label class="note" for="words">Your wording · the selected rule sets its meaning</label><textarea id="words" maxlength="180" rows="2" placeholder="I think the robot balances when…">'+safe(state.words)+'</textarea>':'')+
+ (isRevision?'<label class="note" for="why">What changed your thinking? (optional)</label><textarea id="why" maxlength="220" rows="2" placeholder="I noticed…">'+safe(state.note)+'</textarea>':'')+button(line,isRevision?'reviseRule':'teachRule');
+}
+function predictions(){
+ return '<div class="split" role="group" aria-label="Your prediction">'+choice('balances','Balances',state.pred,'guess','pick')+choice('tips','Tips',state.pred,'guess','pick')+'</div>'+button('Run the pose','run',!state.pred);
+}
+function robotPrediction(p,r=state.active){return rules[r].test(p)?'balances':'tips'}
+function describe(p){
+ const d=physics(p);if(p===one)return 'Only one foot is planted, but the combined weight falls over that foot.';
+ if(p===near)return 'The combined weight lands between the outer edges of the feet.';
+ return 'The feet stayed put. Moving the box outward carried the combined weight past the right foot.';
+}
+function render(focus=false){
+ const ph=state.phase,n=phaseStep[ph],stepItems=el('steps').children;
+ for(let i=0;i<4;i++){stepItems[i].className=i<n?'done':'';if(i===n)stepItems[i].setAttribute('aria-current','step');else stepItems[i].removeAttribute('aria-current')}
+ let h='',p=null,show=false;
+ if(ph==='teach'){
+  p=near;h=question('Teach · your first rule','How can I tell if I’ll balance?','Pick an idea for me to use. Start with your own hunch. You can change it after we test it.')+ruleFields(false);
+ }else if(ph==='predict'||ph==='onePredict'){
+  p=ph==='onePredict'?one:cases[state.testIndex];
+  h=question(ph==='onePredict'?'Revise · fresh pose':'Predict · test '+(state.testIndex+1)+' of 2',p===near?'What if I hold the box close?':p===far?'Same feet. Box farther out.':'Could one foot be enough?',p===one?'I shifted my body and the box over the planted foot. Make your prediction before I use your rule.':'I’ll use your rule after you make a prediction. What do you think will happen when this pose is released?')+predictions();
+ }else if(ph==='reveal'||ph==='oneReveal'){
+  p=ph==='oneReveal'?one:cases[state.testIndex];show=true;const outcome=physics(p).result,ap=robotPrediction(p);
+  h=question(ph==='oneReveal'?'Revise · new pose tested':'Predict · result',ap===outcome?'Your rule fits this pose.':'Your rule missed this one.',describe(p))+resultRows([['Your prediction',verdict[state.pred]],['Robot using your rule',verdict[ap]],['Simulation',verdict[outcome]]])+
+  '<button class="subtle" data-do="replay">Replay motion</button>'+button(ph==='oneReveal'?'Try it on a cart':state.testIndex===0?'Move the box farther out':'Review my rule','next');
+ }else if(ph==='revise'){
+  p=far;show=true;state.draft=state.draft||state.active;
+  h=question('Revise · teach again',robotPrediction(far)===physics(far).result?'Would your rule work elsewhere?':'Which part would you change?', 'Both feet stayed down in both tests. Keep your rule or teach a new one, then try the extended pose again.')+ruleFields(true);
+ }else if(ph==='retest'){
+  p=far;show=true;h=question('Revise · same pose','I tried your rule again.', 'Only the rule was editable. The box and the simulated outcome stayed the same.')+resultRows([['First rule predicted',verdict[robotPrediction(far,state.first)]],['Current rule predicts',verdict[robotPrediction(far)]],['Simulation',verdict[physics(far).result]]])+button('Test a one-foot pose','one');
+ }else if(ph==='transfer'){
+  p=cart;h=question('Transfer · on your own','Will this cart tip?','The cart and box each weigh 2 kg. The empty cart’s center is at 0 cm, the right wheel is at +6 cm, and the box is at +18 cm. What happens when you let go?')+predictions();
+ }else if(ph==='fix'){
+  p={...cart,load:state.load};show=state.checked;
+  const msg=state.checked?(physics(p).result==='balances'?'The combined weight is inside the wheelbase.':physics(p).result==='edge'?'Right at the edge. Give the cart a margin.':'The combined weight is still outside the wheelbase.'):'Slide the box to a spot where the cart can stand on its own.';
+  h=question('Transfer · redesign','Can you keep the cart upright?', 'You predicted “'+verdict[state.originalGuess]+'.” At +18 cm, the cart tipped because the combined weight was past the right wheel. '+msg)+
+  '<label class="note" for="load">Box position: <output id="position">'+state.load+' cm</output></label><input id="load" class="range" type="range" min="0" max="18" step="1" value="'+state.load+'"><div class="range-ends"><span>Cart center · 0 cm</span><span>Shelf end · +18 cm</span></div>'+
+  button(state.checked&&physics(p).result==='balances'?'Finish my lesson':'Test my fix',state.checked&&physics(p).result==='balances'?'finish':'testFix');
+ }else{
+  p={...cart,load:state.load};show=true;h=question('Lesson complete','You taught a robot.','You taught a rule, tested its limits, and moved the box to a position that keeps the cart upright.')+
+  resultRows([['Your first rule',rules[state.first].name],['Your final rule',rules[state.active].name],['Your cart prediction',verdict[state.originalGuess]],['Your stable redesign','Box at +'+state.load+' cm']])+
+  (state.note?'<p class="small">Your reasoning: “'+safe(state.note)+'”</p>':'')+button('Start next visitor','fresh');
+ }
+ panel.innerHTML=h;el('rule-status').innerHTML=state.first?'<strong>Robot memory</strong> · '+safe(state.savedWords||rules[state.active].label):'<strong>Robot memory</strong> · Waiting for your first rule.';
+ showScene(p,show);if(focus){const heading=panel.querySelector('h2');heading.focus({preventScroll:true});status(heading.textContent);say(heading.textContent+' '+panel.querySelector('p').textContent)}
+}
+function fresh(){state=startState();side=false;camera=.21;viewSerial++;if(speech&&'speechSynthesis' in window)speechSynthesis.cancel();render(true);el('view').textContent='Turn view'}
+panel.addEventListener('input',ev=>{
+ if(ev.target.id==='words')state.words=ev.target.value;if(ev.target.id==='why')state.note=ev.target.value;
+ if(ev.target.id==='load'){
+  state.load=Number(ev.target.value);state.checked=false;el('position').textContent=state.load+' cm';
+  const btn=panel.querySelector('.cta');btn.dataset.do='testFix';btn.textContent='Test my fix';
+  panel.querySelector('p').textContent='Set the box position, then test whether the cart stays upright.';
+  showScene({...cart,load:state.load},false);
+ }
+});
+panel.addEventListener('click',ev=>{
+ const b=ev.target.closest('button[data-do]');if(!b||b.disabled)return;const a=b.dataset.do,v=b.dataset.v;
+ if(a==='rule'||a==='guess'){if(a==='rule')state.draft=v;else state.pred=v;b.parentElement.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',String(k===b)));if(a==='guess')panel.querySelector('.cta').disabled=false;return}
+ if(a==='words'){state.own=!state.own;render();if(state.own)el('words').focus();else panel.querySelector('[data-do="words"]').focus();return}
+ if(a==='replay'){replay();return}
+ if(a==='fresh'){fresh();return}
+ if(a==='teachRule'){state.first=state.active=state.draft;state.firstWords=state.own?state.words:'';state.savedWords=state.firstWords;state.phase='predict'}
+ else if(a==='run'){
+  if(!state.pred)return;
+  if(state.phase==='transfer'){state.originalGuess=state.pred;state.phase='fix';state.checked=false}
+  else {state.history.push({rule:state.active,case:pose.title,guess:state.pred});state.phase=state.phase==='onePredict'?'oneReveal':'reveal'}
+ }else if(a==='next'){
+  if(state.phase==='oneReveal'){state.phase='transfer'}else if(state.testIndex===0){state.testIndex=1;state.phase='predict'}else{state.phase='revise';state.draft=state.active;state.words=state.savedWords||'';state.own=Boolean(state.words)}state.pred=null;
+ }else if(a==='reviseRule'){state.active=state.draft;state.savedWords=state.own?state.words:'';state.phase='retest'}
+ else if(a==='one'){state.phase='onePredict';state.pred=null}
+ else if(a==='testFix'){state.checked=true}
+ else if(a==='finish'){state.phase='finish'}
+ render(true);if(a==='run'||a==='reviseRule'||a==='testFix')replay();
+});
+el('view').addEventListener('click',()=>{side=!side;const from=camera,to=side?-.5:.21,t0=performance.now(),id=++viewSerial;el('view').textContent=side?'Front view':'Turn view';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){camera=to;draw();return}
+ function tick(t){if(viewSerial!==id)return;const k=Math.min((t-t0)/250,1);camera=from+(to-from)*k;draw();if(k<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)});
+if('speechSynthesis' in window){el('voice').hidden=false;el('voice').onclick=()=>{speech=!speech;el('voice').textContent=speech?'Voice on':'Voice off';el('voice').setAttribute('aria-pressed',speech);if(speech)say(panel.querySelector('h2').textContent+' '+panel.querySelector('p').textContent);else speechSynthesis.cancel()}}
+el('restart').onclick=()=>{if(state.phase==='teach'){fresh();return}el('confirm').showModal()};
+el('cancel').onclick=()=>el('confirm').close();el('again').onclick=()=>{el('confirm').close();fresh()};
+new ResizeObserver(draw).observe(cv.parentElement);render();
+</script></body></html>

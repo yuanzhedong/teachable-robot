@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teach the Robot</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#101417;--panel:#191f23;--line:#303b3e;--text:#f4f2e8;--muted:#adbab9;--lime:#d8f78a;--blue:#b9c5ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#222f26,transparent 48%),var(--bg);color:var(--text);font:15px 'DM Sans',sans-serif}button,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:3px}main{max-width:1120px;margin:auto;padding:0 32px 36px}header{display:flex;align-items:center;justify-content:space-between;padding:23px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:700}.icon{display:inline-grid;place-items:center;width:31px;height:31px;background:var(--lime);color:#192118;border-radius:9px;font-weight:700}.quiet{background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:9px}.hero{padding:36px 0 26px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:'Space Grotesk',sans-serif}h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.075em;line-height:1.02}h1 span{color:var(--lime)}.hero p{color:var(--muted);margin-top:13px;font-size:16px}.layout{align-items:start;display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px}.sidebar{display:flex;flex-direction:column;gap:10px}.mode{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:15px;padding:17px}.mode[aria-pressed=true]{border-color:var(--accent);background:#252e24}.mode[data-mode=test][aria-pressed=true]{background:#252a39}.mode b{display:block;font:700 22px 'Space Grotesk',sans-serif}.mode small{display:block;color:var(--muted);margin-top:4px;font-size:13px}.mode .icon{flex:none;background:var(--accent)}.sample{margin-top:8px;border-top:1px solid var(--line);padding-top:17px}.sample h3{font-size:15px}.sample button{display:block;margin-top:8px;text-align:left;color:var(--lime);background:transparent;border:0;padding:3px 0}.sample button:hover{text-decoration:underline}.sample button:disabled{text-decoration:none}.chat{height:620px;min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);background:var(--panel);border-radius:17px}.chathead{flex:0 0 auto;display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.chathead h2{font-size:17px}.status{color:var(--muted);font-size:12px;margin-top:2px}.face{position:relative;width:36px;height:29px;border:2px solid var(--lime);border-radius:9px}.face:after{content:'';position:absolute;left:8px;top:9px;width:4px;height:6px;border-radius:4px;background:var(--lime);box-shadow:12px 0 var(--lime)}.voice{margin-left:auto;font-size:12px}.messages{display:flex;flex-direction:column;gap:16px;height:325px;min-height:0;flex:1 1 auto;overflow:auto;padding:20px}.entry{flex:0 0 auto;min-width:0;width:fit-content;max-width:88%;align-self:flex-start;overflow-wrap:anywhere}.entry.user{align-self:flex-end}.entry small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.entry.user small{text-align:right}.bubble{padding:10px 13px;background:#262e32;border-radius:4px 12px 12px 12px;line-height:1.5;white-space:pre-wrap}.user .bubble{background:#39452c;border-radius:12px 4px 12px 12px}.composer{flex:0 0 auto;padding:12px 16px 14px;border-top:1px solid var(--line)}form{display:flex;gap:8px;align-items:center}textarea{width:100%;min-width:0;resize:vertical;min-height:43px;max-height:130px;background:#101619;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px}textarea::placeholder{color:#a5b3b3}.send{background:var(--lime);color:#18201a;font-weight:700;border:0;border-radius:9px;padding:11px 15px}.notice{min-height:17px;font-size:12px;color:var(--muted);margin-top:6px}button:hover:not(:disabled){filter:brightness(1.12)}[hidden]{display:none!important}@media(max-width:720px){main{padding:0 15px 24px}.layout{grid-template-columns:1fr;gap:14px}.sidebar{display:grid;grid-template-columns:1fr 1fr}.sample{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:9px}.sample button{margin:0}.hero{padding:26px 0 18px}.mode{padding:10px;gap:8px}.chat{height:520px}.messages{height:auto}.entry{max-width:95%}}
+
+.robot-stage{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;padding:12px 0 17px;background:radial-gradient(ellipse,#33432c88,transparent 70%);border-radius:18px}
+.robot-character{position:relative;width:160px;height:174px;animation:float 4s ease-in-out infinite}
+.antenna{position:absolute;top:5px;left:77px;width:6px;height:25px;background:#81917b}
+.antenna:before{content:'';position:absolute;left:-4px;top:-4px;width:14px;height:14px;background:var(--lime);border-radius:50%;box-shadow:0 0 15px #d8f78870}
+.robot-head{position:absolute;top:27px;left:24px;width:112px;height:76px;background:linear-gradient(135deg,#e9f0db,#9eaf98);border-radius:25px;box-shadow:inset 0 -5px #7c8f79}
+.robot-screen{position:absolute;inset:12px 10px 14px;background:#101d1c;border-radius:15px;display:flex;justify-content:center;gap:25px;align-items:center}
+.robot-eye{height:19px;width:12px;background:var(--lime);border-radius:8px;animation:blink 5s infinite}
+.robot-body{position:absolute;top:109px;left:44px;width:72px;height:48px;border-radius:13px 13px 22px 22px;background:linear-gradient(135deg,#e9f0db,#9eaf98)}
+.robot-body:after{content:'';position:absolute;left:28px;top:14px;width:16px;height:16px;background:var(--lime);border:4px solid #5b725b;border-radius:50%}
+.robot-arm{position:absolute;top:110px;width:17px;height:40px;border-radius:12px;background:#bdcdb2}
+.robot-arm.left{left:19px;transform:rotate(20deg)}
+.robot-arm.right{right:19px;transform:rotate(-20deg);transform-origin:50% 8px}
+.robot-foot{position:absolute;top:158px;width:29px;height:13px;border-radius:10px;background:#bdcdb2}
+.robot-foot.left{left:43px}.robot-foot.right{right:43px}
+.robot-stage p{color:var(--lime);font-size:13px;margin-top:9px}
+.robot-stage[data-state=test] .robot-head{transform:rotate(-7deg)}
+.robot-stage[data-state=thinking] .antenna:before{animation:pulse .6s infinite alternate}
+.robot-stage[data-state=reply] .robot-arm.right{animation:wave .5s ease-in-out 3}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes blink{0%,43%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
+@keyframes pulse{to{opacity:.3}}
+@keyframes wave{50%{transform:rotate(-125deg)}}
+@media(prefers-reduced-motion:reduce){.robot-character,.robot-eye,.robot-stage[data-state=thinking] .antenna:before,.robot-stage[data-state=reply] .robot-arm.right{animation:none}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><span class="icon" aria-hidden="true">↔</span> Teachable Robot</div><button class="quiet" id="reset">New lesson</button></header>
+<section class="hero"><h1>Teach the robot<span>.</span></h1><p>Make up a rule, teach it to the robot, and see if it can explain a new example.</p><p><a href="balance.html" style="color:var(--lime)">Try the three-minute balance lab</a> · <a href="../" style="color:var(--muted)">Back to the project page</a></p></section>
+<div class="layout">
+<aside class="sidebar" aria-label="Lesson controls"><div class="robot-stage" id="robot-stage" data-state="teach">
+<div class="robot-character" role="img" aria-label="Friendly robot with bright green eyes">
+<div class="antenna"></div><div class="robot-head"><div class="robot-screen"><span class="robot-eye"></span><span class="robot-eye"></span></div></div>
+<div class="robot-body"></div><div class="robot-arm left"></div><div class="robot-arm right"></div><div class="robot-foot left"></div><div class="robot-foot right"></div>
+</div><p id="robot-mood">Ready to learn</p></div>
+<button class="mode" style="--accent:var(--lime)" data-mode="teach" aria-pressed="true"><span class="icon" aria-hidden="true">+</span><span><b>Teach</b><small>Explain a rule or clarify it.</small></span></button>
+<button class="mode" style="--accent:var(--blue)" data-mode="test" aria-pressed="false" disabled><span class="icon" aria-hidden="true">?</span><span><b>Test</b><small>Try a fresh example.</small></span></button>
+<div class="sample"><h3>Try an example</h3><button id="sampleRule">Use the monster rule ↗</button><button id="sampleTest" disabled>Try a creature ↗</button><button id="sampleClarification" disabled>Clarify the monster rule ↗</button></div>
+<div class="sample"><h3>What if 1 + 1 = 3?</h3><button id="mathRule">Teach the new rule ↗</button><button id="mathTest" disabled>What happens to the world? ↗</button><button id="mathClarify" disabled>Explain how it works ↗</button></div></aside>
+<section class="chat" aria-labelledby="chat-title">
+<div class="chathead"><div class="face" aria-hidden="true"></div><div><h2 id="chat-title">Robot</h2><p id="status" class="status">Checking connection…</p></div><button id="voice" class="quiet voice" aria-pressed="false" hidden>Voice off</button></div>
+<div class="messages" id="messages" role="log" aria-label="Conversation"></div>
+<div class="composer"><form id="form"><textarea id="input" aria-label="Message to the robot" rows="1" maxlength="800" placeholder="Teach me a rule…"></textarea><button type="button" class="quiet" id="mic" aria-label="Dictate message" hidden>Speak</button><button class="send" id="send">Send</button></form><p class="notice" id="notice" role="status"></p></div>
+</section></div></main>
+<script>
+const byId = id => document.getElementById(id);
+const input = byId('input'), messages = byId('messages'), status = byId('status');
+const modes = [...document.querySelectorAll('[data-mode]')];
+const exampleRule = 'A creature is a monster if it has wings and exactly three legs.';
+const exampleTest = 'A creature has wings and four legs. Is it a monster? Explain your answer.';
+const exampleClarification = 'Update: a monster can have either three or four legs, but still needs wings.';
+const mathRule = 'Imagine a world where 1 + 1 = 3.';
+const mathTest = 'If 1 + 1 = 3, what would happen to the world?';
+const mathClarification = 'In this imaginary world, combining two objects creates one extra copy of the first object.';
+const welcome = 'Teach me a rule in your own words. Then switch to Test and ask me about an example I haven’t seen.';
+let history = [], mode = 'teach', busy = false, live = false, taught = false;
+let voice = false, recognition;
+function add(role, text, phase) {
+  const item = document.createElement('div');
+  item.className = 'entry ' + role;
+  const label = document.createElement('small');
+  label.textContent = role === 'user' ? 'You · ' + (phase === 'teach' ? 'Teach' : 'Test') : 'Robot';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = text;
+  item.append(label, bubble);
+  messages.append(item);
+  messages.scrollTop = messages.scrollHeight;
+}
+function refresh() {
+  byId('robot-stage').dataset.state = busy ? 'thinking' : mode;
+  byId('robot-mood').textContent = busy ? 'Thinking…' : mode === 'test' ? 'Ready for your test' : 'Ready to learn';
+  for (const button of modes) {
+    button.setAttribute('aria-pressed', button.dataset.mode === mode);
+    button.disabled = busy || (button.dataset.mode === 'test' && !taught);
+  }
+  byId('send').disabled = busy;
+  byId('reset').disabled = busy;
+  byId('sampleRule').disabled = busy;
+  byId('mathRule').disabled = busy;
+  byId('mathTest').disabled = busy || !taught;
+  byId('mathClarify').disabled = busy || !taught;
+  byId('sampleTest').disabled = busy || !taught;
+  byId('sampleClarification').disabled = busy || !taught;
+  if (!busy) byId('notice').textContent = live ? '' : 'Guided demo · choose an example to teach and test.';
+  input.placeholder = mode === 'teach' ? 'Teach me a rule…' : 'Give me a new example…';
+}
+function selectMode(value) {
+  mode = value;
+  refresh();
+  input.focus();
+}
+function fill(value, phase) {
+  selectMode(phase);
+  input.value = value;
+}
+function reset() {
+  history = [];
+  taught = false;
+  mode = 'teach';
+  input.value = '';
+  messages.replaceChildren();
+  add('robot', welcome);
+  refresh();
+}
+function localReply(text) {
+  const normalized = text.toLowerCase().trim();
+  const mathTaught = history.some(turn => turn.phase === 'teach' && turn.content === mathRule);
+  if (mode === 'teach' && normalized === mathRule.toLowerCase()) return 'Let’s imagine it! Does combining two objects create an extra object, or have people changed what the symbols mean? That choice will change our predictions. Click “Explain how it works” to define this world.';
+  if (mode === 'teach' && normalized === mathClarification.toLowerCase()) {
+    return mathTaught ? 'Now I have a rule to test: combining two objects creates one extra copy of the first. If I combine two apples, I get three apples. Ask me what happens to the world again.' : 'First teach me the new 1 + 1 rule, then explain how it works.';
+  }
+  if (mode === 'test' && normalized === mathTest.toLowerCase()) {
+    if (!mathTaught) return 'First use “Teach the new rule” so we can explore that imaginary world.';
+    const clarified = history.findLast(turn => turn.phase === 'teach' && [mathRule, mathClarification].includes(turn.content))?.content === mathClarification;
+    return clarified ? 'Combining two apples would produce three. People might use this to grow food supplies quickly. If coins could also be copied, prices and trust in money could change. Combining two pieces of trash would also make more trash. Your rule leaves another question: does making a copy require energy? What limit would you add?' : 'I need to know what changes. If two apples physically become three, food supplies could grow. If people simply rename the quantity two as “three,” the apples stay the same. Click “Explain how it works,” then test me again.';
+  }
+  if (mode === 'teach') {
+    if (normalized === exampleRule.toLowerCase()) {
+      return 'So it needs wings and exactly three legs. Would a creature with wings and four legs count? Switch to Test to try that case, or tell me more in Teach.';
+    }
+    if (normalized === exampleClarification.toLowerCase() && taught) {
+      return 'Got it. I’ll use the updated rule: wings and either three or four legs. Try the four-legged creature again.';
+    }
+    return taught
+      ? 'In this guided demo I can try this clarification: “' + exampleClarification + '”'
+      : 'This guided demo uses the monster lesson. Click “Use the monster rule” to try it.';
+  }
+  if (normalized !== exampleTest.toLowerCase()) return 'Click “Try a creature” for the guided test. I’ll explain my answer using the current rule.';
+  const currentRule = history.findLast(turn => turn.phase === 'teach' && [exampleRule, exampleClarification].some(rule => rule.toLowerCase() === turn.content.toLowerCase()));
+  const updated = currentRule?.content.toLowerCase() === exampleClarification.toLowerCase();
+  return updated
+    ? 'Yes. It has wings, and four legs now meets your updated rule. The same creature would have failed the first rule.'
+    : 'No. It has wings, but it has four legs and your rule requires exactly three. To see how a clarification changes my answer, switch to Teach and try: “' + exampleClarification + '”';
+}
+byId('form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (!text || busy) return;
+  busy = true;
+  refresh();
+  byId('notice').textContent = 'Robot is thinking…';
+  const turn = {role:'user', phase:mode, content:text};
+  try {
+    let reply;
+    if (live) {
+      const response = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({history:[...history,turn].slice(-40)})});
+      if (!response.ok) throw new Error('Chat unavailable');
+      ({reply} = await response.json());
+      if (!reply) throw new Error('Empty reply');
+    } else {
+      reply = localReply(text);
+    }
+    history.push(turn, {role:'assistant', content:reply});
+    add('user', text, mode);
+    add('robot', reply);
+    input.value = '';
+    if (mode === 'teach' && (live || [exampleRule, mathRule].some(rule => text.toLowerCase() === rule.toLowerCase()))) taught = true;
+    if (voice) {
+      speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(reply));
+    }
+    busy = false;
+    refresh();
+    byId('robot-stage').dataset.state = 'reply';
+    byId('robot-mood').textContent = 'What should we try next?';
+  } catch {
+    busy = false;
+    refresh();
+    byId('notice').textContent = 'The robot couldn’t reply. Your message is still here. Try sending it again.';
+  }
+  input.focus();
+});
+input.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    byId('form').requestSubmit();
+  }
+});
+for (const button of modes) button.addEventListener('click', () => selectMode(button.dataset.mode));
+byId('mathRule').onclick = () => fill(mathRule, 'teach');
+byId('mathTest').onclick = () => fill(mathTest, 'test');
+byId('mathClarify').onclick = () => fill(mathClarification, 'teach');
+byId('sampleRule').onclick = () => fill(exampleRule, 'teach');
+byId('sampleTest').onclick = () => fill(exampleTest, 'test');
+byId('sampleClarification').onclick = () => fill(exampleClarification, 'teach');
+byId('reset').onclick = () => {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  reset();
+};
+if ('speechSynthesis' in window) {
+  byId('voice').hidden = false;
+  byId('voice').onclick = () => {
+    voice = !voice;
+    byId('voice').textContent = voice ? 'Voice on' : 'Voice off';
+    byId('voice').setAttribute('aria-pressed', voice);
+    if (!voice) speechSynthesis.cancel();
+  };
+}
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRecognition) {
+  const mic = byId('mic');
+  mic.hidden = false;
+  mic.onclick = () => {
+    if (recognition) { recognition.stop(); return; }
+    recognition = new SpeechRecognition();
+    recognition.lang = 'en-US';
+    recognition.onstart = () => { mic.textContent = 'Stop'; };
+    recognition.onresult = event => {
+      const transcript = event.results[0][0].transcript;
+      input.value = [input.value, transcript].filter(Boolean).join(' ').slice(0,800);
+      input.focus();
+    };
+    recognition.onerror = () => { byId('notice').textContent = 'Speech input unavailable. You can type your message.'; };
+    recognition.onend = () => { recognition = undefined; mic.textContent = 'Speak'; };
+    try { recognition.start(); } catch { recognition = undefined; byId('notice').textContent = 'Speech input unavailable.'; }
+  };
+}
+reset();
+(async () => {
+  busy = true;
+  refresh();
+  try {
+    if (false) {   // static copy: no chat server here, the guided demo runs in the page
+      const response = await fetch('/api/status', {signal:AbortSignal.timeout(3500)});
+      if (response.ok) ({live} = await response.json());
+    }
+  } catch {}
+  status.textContent = live ? 'Live conversation' : 'Guided demo';
+  busy = false;
+  refresh();
+})();
+</script>
+</body></html>
