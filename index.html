@@ -186,6 +186,21 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
 .try { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font: 700 1rem/1 var(--display); padding: 13px 18px; }
 .try:hover { background: var(--seal); }
 .note-small { font-size: .9rem; color: var(--ink-2); }
+
+/* header square: no tag, always drawn above the video */
+.hero-visual .grid-square { z-index: 2; }
+
+/* phone: header in one column (this must come after the two-column header rule) */
+@media (max-width: 820px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-visual { margin: 26px 0 0 22px; max-width: 460px; }
+  .hero-visual .grid-square { left: -22px; top: -26px; }
+}
+/* header square: the character written stroke by stroke */
+.gou-anim { position: absolute; inset: 7%; width: 86%; height: 86%; overflow: visible; }
+.gou-anim .ghost { fill: var(--rule); opacity: .55; }
+.gou-anim .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.gou-count { position: absolute; left: 6px; bottom: 4px; font: 700 .62rem/1 var(--display); letter-spacing: .06em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -211,7 +226,6 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
           </g>
         </svg>
         <div class="glyph" aria-hidden="true">苟</div>
-        <div class="seal"><b>gǒu</b>8 strokes</div>
         </div>
       </div>
       <figcaption>The morning of December 3: the teacher robot, Gilbert, is moved by hand, and the student robot, Alan, writes. Shown at three times real speed. The ending is edited: the finished character is turned to face the screen, with two strokes joined and the ink thickened. <span class="num">44</span> seconds; sound is off until you switch it on.</figcaption>
@@ -453,6 +467,7 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
       <dt>Team</dt><dd>Yuanzhe Dong, Shuman Wan, Xi Liu, Kate Morgan (Team 2, How learning happens)</dd>
       <dt>Course</dt><dd>CS498D / DESIGN 292, Design for Learning: College in the Age of AI</dd>
       <dt>Robots</dt><dd>Two ToddlerBots, Gilbert and Alan</dd>
+      <dt>Stroke data</dt><dd>Make Me a Hanzi, Arphic Public License</dd>
     </dl>
   </div>
 </div>
@@ -460,6 +475,54 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
 (function () {
   var v = document.getElementById('hero-clip'); if (!v) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+})();
+</script>
+<script>
+(function () {
+  var sq = document.querySelector('.hero-visual .grid-square'); if (!sq) return;
+  var G = {"strokes":["M 625 673 Q 748 688 850 681 Q 866 680 871 690 Q 877 702 862 717 Q 807 763 729 738 Q 687 732 645 722 L 588 712 Q 506 700 415 685 L 371 679 Q 280 669 184 656 Q 153 652 175 636 Q 217 609 293 623 Q 335 636 378 643 L 418 650 Q 484 663 577 669 L 625 673 Z","M 415 685 Q 411 731 410 768 Q 411 787 392 793 Q 353 814 331 806 Q 312 797 328 778 Q 362 733 371 679 L 378 643 Q 384 609 399 592 Q 412 582 417 593 Q 424 614 418 650 L 415 685 Z","M 645 722 Q 657 756 678 790 Q 693 806 682 817 Q 669 833 634 852 Q 616 862 598 852 Q 588 846 596 834 Q 611 803 588 712 L 577 669 Q 561 609 562 596 Q 563 581 580 593 Q 596 606 625 673 L 645 722 Z","M 444 483 Q 444 484 445 484 Q 470 512 483 523 Q 493 536 491 545 Q 487 558 461 566 Q 431 576 419 573 Q 412 572 408 557 Q 402 500 273 385 Q 251 369 279 373 Q 331 379 420 460 L 444 483 Z","M 595 42 Q 580 41 505 74 Q 495 78 495 72 Q 494 68 505 57 Q 550 5 569 -31 Q 579 -55 594 -54 Q 613 -55 632 -37 Q 702 17 726 155 Q 742 249 755 395 Q 756 428 778 452 Q 791 465 791 475 Q 790 482 769 498 Q 741 520 704 531 Q 683 538 605 516 Q 599 516 593 513 Q 536 500 444 483 C 415 477 390 464 420 460 Q 421 460 424 459 Q 454 450 607 473 Q 670 480 679 473 Q 695 421 675 232 Q 659 130 629 75 Q 613 44 595 42 Z","M 251 329 Q 247 332 235 333 Q 222 336 219 330 Q 212 324 222 307 Q 247 258 265 176 Q 268 152 283 136 Q 302 114 307 130 Q 311 143 310 165 L 306 201 Q 293 282 293 299 Q 292 300 292 302 C 290 314 279 318 251 329 Z","M 483 213 Q 510 279 536 297 Q 552 316 538 333 Q 522 346 471 372 Q 453 379 432 371 Q 363 344 261 331 Q 254 331 251 329 C 222 323 262 300 292 302 Q 305 302 323 307 Q 437 323 442 319 Q 451 310 434 225 C 428 196 471 185 483 213 Z","M 310 165 Q 317 165 326 166 Q 378 175 490 180 Q 502 181 503 190 Q 503 197 483 213 L 434 225 Q 427 225 422 223 Q 358 210 306 201 C 276 196 280 164 310 165 Z"],"medians":[[[177,647],[222,640],[264,642],[442,673],[772,715],[807,713],[857,697]],[[336,791],[358,781],[378,760],[408,597]],[[603,842],[620,834],[641,802],[601,671],[571,596]],[[476,541],[440,533],[412,492],[368,444],[282,382]],[[428,462],[455,472],[673,504],[701,498],[729,467],[698,178],[679,101],[649,37],[626,11],[604,-2],[518,56],[515,66],[500,71]],[[228,322],[264,285],[296,136]],[[257,326],[298,319],[420,343],[458,345],[489,313],[467,246],[443,237]],[[314,171],[326,185],[419,200],[493,191]]]};
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  var svg = el('svg', { 'class': 'gou-anim', viewBox: '0 0 1024 1024', 'aria-hidden': 'true' });
+  var defs = el('defs', {}); svg.appendChild(defs);
+  var g = el('g', { transform: 'translate(0, 900) scale(1, -1)' }); svg.appendChild(g);
+  var inks = [];
+  G.strokes.forEach(function (d, i) {
+    g.appendChild(el('path', { d: d, 'class': 'ghost' }));
+    var cp = el('clipPath', { id: 'gou-clip-' + i }); cp.appendChild(el('path', { d: d })); defs.appendChild(cp);
+  });
+  G.medians.forEach(function (m, i) {
+    var path = 'M' + m.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L');
+    var ink = el('path', { d: path, 'class': 'ink', 'stroke-width': 150, 'clip-path': 'url(#gou-clip-' + i + ')' });
+    g.appendChild(ink); inks.push(ink);
+  });
+  var glyph = sq.querySelector('.glyph'); if (glyph) glyph.style.display = 'none';
+  var count = document.createElement('div'); count.className = 'gou-count';
+  sq.appendChild(svg); sq.appendChild(count);
+  var lens = inks.map(function (p) { return p.getTotalLength() + 160; });
+  function setStroke(i, frac, color) {
+    inks[i].style.stroke = color;
+    inks[i].style.strokeDasharray = lens[i] + ' ' + lens[i];
+    inks[i].style.strokeDashoffset = String(lens[i] * (1 - frac));
+  }
+  var INK = 'var(--ink)', RED = 'var(--seal)';
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm) { inks.forEach(function (_, i) { setStroke(i, 1, INK); }); count.textContent = '8 STROKES'; return; }
+  var plan = [], t = 600;
+  lens.forEach(function (L, i) { var dur = 450 + L * 0.9; plan.push({ i: i, t0: t, t1: t + dur }); t += dur + 260; });
+  var CYCLE = t + 2600, start = performance.now();
+  function frame(now) {
+    var tc = (now - start) % CYCLE, cur = -1;
+    plan.forEach(function (s) {
+      if (tc >= s.t1) setStroke(s.i, 1, INK);
+      else if (tc > s.t0) { var k = (tc - s.t0) / (s.t1 - s.t0); setStroke(s.i, k * k * (3 - 2 * k), RED); cur = s.i; }
+      else setStroke(s.i, 0, INK);
+    });
+    var done = plan.filter(function (s) { return tc >= s.t1; }).length;
+    count.textContent = cur >= 0 ? 'STROKE ' + (cur + 1) + ' / 8' : (done === 8 ? '8 STROKES' : '');
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
