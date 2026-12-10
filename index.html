@@ -234,7 +234,7 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
 </header>
 
 <nav class="menu" aria-label="Sections"><div class="wrap">
-  <a href="#table">At the table</a><a href="#aim">Aim</a><a href="#how">How it worked</a><a href="#link">Imitation learning</a><a href="#worksheet">The worksheet</a><a href="#prototype">Web prototype</a>
+  <a href="#table">At the table</a><a href="#aim">Aim</a><a href="#how">How it worked</a><a href="#limits-of-student">The student's limits</a><a href="#link">Imitation learning</a><a href="#worksheet">The worksheet</a><a href="#prototype">Web prototype</a>
 </div></nav>
 
 <main>
@@ -334,6 +334,53 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
       <li><div>Move it slowly, one stroke at a time. Alan, standing at a tilted board with a brush pen, copies the arm and the head.</div></li>
       <li><div>Watch Alan's pen and change the demonstration until the character is readable.</div></li>
     </ol>
+  </div>
+</section>
+
+<section id="limits-of-student" class="band">
+  <div class="wrap">
+    <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px">
+      <div class="stack">
+        <div class="sec-head" style="margin-bottom:0">
+          <div class="eyebrow">Knowing the student's limits</div>
+          <h2>A good teacher has to know what the student can and cannot do.</h2>
+        </div>
+        <p>The student robot logs every joint. On the morning of the showcase its right shoulder stopped following twice, and both times the teacher had asked for more than the student could do. Once the teacher's arm was twisted past the end of the student's range. Once the pen was held down harder than the paper allowed. Each time the student's motor pushed for about fifteen seconds, then switched itself off to protect itself.</p>
+        <p>So the teacher changed: lighter pressure on the pen, the arm hanging naturally before each start, and a lower limit on how hard the student may push. In the next run no joint went above 320 mA and none switched off. Visitors met the same lesson at the table: push the student faster or harder than it can follow, and the character falls apart.</p>
+      </div>
+      <div class="stack" style="justify-content:flex-end">
+        <div class="nums">
+          <div><b>2</b><span>motor shut-offs in the morning's runs</span></div>
+          <div><b>15 s</b><span>of pushing before each one</span></div>
+          <div><b>435 mA</b><span>held while the pen was pressed down</span></div>
+        </div>
+      </div>
+
+    </div>
+    <figure style="margin-top:40px;max-width:900px">
+        <div class="chart">
+          <svg viewBox="0 0 720 270" role="img" aria-label="Current of Alan's shoulder motor over 27 seconds: near zero, then about 435 milliamps for 15 seconds while the pen is pressed on the paper, then zero after the motor switches itself off." font-size="12">
+            <g stroke="var(--ink-2)" stroke-width="1" opacity=".55">
+              <line x1="56" y1="59.2" x2="700" y2="59.2" stroke-dasharray="3 5"/><line x1="56" y1="117.7" x2="700" y2="117.7" stroke-dasharray="3 5"/>
+            </g>
+            <line x1="56" y1="176.2" x2="700" y2="176.2" stroke="var(--rule)" stroke-width="1.25"/>
+            <g fill="var(--rule)" text-anchor="end" font-variant-numeric="tabular-nums">
+              <text x="48" y="63">400</text><text x="48" y="121.5">200</text><text x="48" y="180">0 mA</text>
+            </g>
+            <g fill="var(--rule)" text-anchor="middle" font-variant-numeric="tabular-nums">
+              <text x="56" y="244">0 s</text><text x="174" y="244">5</text><text x="291.9" y="244">10</text><text x="409.9" y="244">15</text><text x="527.8" y="244">20</text><text x="645.8" y="244">25</text>
+            </g>
+            <rect x="174" y="40" width="332.6" height="136.2" fill="var(--seal)" opacity=".16"/>
+            <polyline fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-linejoin="round" points="56,180.8 79.6,203.9 103.2,186.4 126.8,201 150.4,131.7 174,52.8 197.5,45.8 221.1,47.3 244.7,47.8 268.3,48.1 291.9,49.6 506.6,49.6 530.2,170 553.8,176.2 700,176.2"/>
+            <circle cx="506.6" cy="49.6" r="5" fill="var(--seal)" stroke="var(--paper)" stroke-width="1.5"/>
+            <g fill="var(--paper)" font-weight="700">
+              <text x="340" y="30" text-anchor="middle">pen pressed on the paper: about 435 mA for 15 s</text>
+              <text x="520" y="100">the motor switches</text><text x="520" y="116">itself off</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Current drawn by the student robot's shoulder-lift motor during the second shut-off, one reading per second from the robot's log. The motor was asked to lift 7° further than the paper allowed.</figcaption>
+    </figure>
   </div>
 </section>
 
