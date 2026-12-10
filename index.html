@@ -508,18 +508,34 @@ ol.limits { margin: 0; padding-left: 1.3em; display: flex; flex-direction: colum
   var INK = 'var(--ink)', RED = 'var(--seal)';
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm) { inks.forEach(function (_, i) { setStroke(i, 1, INK); }); count.textContent = '8 STROKES'; return; }
-  var plan = [], t = 600;
+  // Each stroke is drawn while Alan writes it in the header clip. Times are in the original
+  // recording (seconds), read from the paper at checkpoints; the clip plays the writing at 3x,
+  // then the ending effect, during which the character stays complete.
+  var REC = [[8, 16], [24, 28], [28, 32], [40, 50], [52, 66], [66, 70], [70, 77], [77, 83]];
+  var SPEED = 3, WRITING_END = 97.5 / SPEED;
+  var video = document.getElementById('hero-clip');
+  var plan = [], t = 600;   // own loop, used only while the clip has not started
   lens.forEach(function (L, i) { var dur = 450 + L * 0.9; plan.push({ i: i, t0: t, t1: t + dur }); t += dur + 260; });
   var CYCLE = t + 2600, start = performance.now();
-  function frame(now) {
-    var tc = (now - start) % CYCLE, cur = -1;
-    plan.forEach(function (s) {
-      if (tc >= s.t1) setStroke(s.i, 1, INK);
-      else if (tc > s.t0) { var k = (tc - s.t0) / (s.t1 - s.t0); setStroke(s.i, k * k * (3 - 2 * k), RED); cur = s.i; }
-      else setStroke(s.i, 0, INK);
-    });
-    var done = plan.filter(function (s) { return tc >= s.t1; }).length;
+  function draw(progress) {   // progress(i) -> 0..1 for stroke i
+    var cur = -1, done = 0;
+    for (var i = 0; i < 8; i++) {
+      var k = progress(i);
+      if (k >= 1) { setStroke(i, 1, INK); done++; }
+      else if (k > 0) { setStroke(i, k * k * (3 - 2 * k), RED); cur = i; }
+      else setStroke(i, 0, INK);
+    }
     count.textContent = cur >= 0 ? 'STROKE ' + (cur + 1) + ' / 8' : (done === 8 ? '8 STROKES' : '');
+  }
+  function frame(now) {
+    if (video && (!video.paused || video.currentTime > 0)) {
+      var tv = video.currentTime;
+      if (tv >= WRITING_END) draw(function () { return 1; });
+      else draw(function (i) { var a = REC[i][0] / SPEED, b = REC[i][1] / SPEED; return Math.max(0, Math.min(1, (tv - a) / (b - a))); });
+    } else {
+      var tc = (now - start) % CYCLE;
+      draw(function (i) { var s = plan[i]; return Math.max(0, Math.min(1, (tc - s.t0) / (s.t1 - s.t0))); });
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
